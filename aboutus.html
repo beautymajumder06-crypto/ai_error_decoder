@@ -1,0 +1,824 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Innovate Solutions{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* About Page Specific Styles */
+    .hero-section {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: var(--white);
+        padding: 6rem 0 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:  url('https://img.freepik.com/premium-photo/minimalist-error-illustration-with-clean-lines-bright-background-design-concept_890580-8003.jpg');
+        background-size: cover;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-content h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        color: black;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        color: black;
+    }
+
+    .stats-section {
+        background-color: var(--background-light);
+        padding: 4rem 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .stat-item {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .stat-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-number {
+        font-family: 'Poppins', sans-serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: var(--text-light);
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .mission-vision {
+        padding: 6rem 0;
+        background-color: var(--white);
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+    }
+
+    .section-title p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+    }
+
+    .mission-card {
+        background: var(--background-light);
+        padding: 3rem;
+        border-radius: 15px;
+        transition: var(--transition);
+        border: 1px solid transparent;
+    }
+
+    .mission-card:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-5px);
+    }
+
+    .mission-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .mission-card h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
+
+    /* Team Section Styles */
+    .team-section {
+        padding: 6rem 0;
+        background-color: var(--background-light);
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .team-member {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .team-member:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .team-member::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+        z-index: 2;
+    }
+
+    .team-member:hover::before {
+        transform: scaleX(1);
+    }
+
+    /* Member Image Styles */
+    .member-img {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .member-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .member-img:hover img {
+        transform: scale(1.05);
+        filter: brightness(0.9);
+    }
+
+    .member-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(37, 99, 235, 0.9), transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: flex-end;
+        padding: 1.5rem;
+    }
+
+    .team-member:hover .member-overlay {
+        opacity: 1;
+    }
+
+    .overlay-content {
+        color: white;
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+        text-align: center;
+        width: 100%;
+    }
+
+    .team-member:hover .overlay-content {
+        transform: translateY(0);
+    }
+
+    .overlay-content p {
+        font-size: 0.9rem;
+        font-style: italic;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .member-info {
+        padding: 2rem;
+        text-align: center;
+        background: var(--white);
+        border-radius: 0 0 10px 10px;
+    }
+
+    .member-info h4 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+    }
+
+    .position {
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .expertise {
+        color: var(--text-light);
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        min-height: 40px;
+    }
+
+    .member-social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .member-social a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background-color: var(--background-light);
+        border-radius: 50%;
+        color: var(--text-light);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .member-social a:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+        transform: translateY(-3px);
+    }
+
+    .initials-img {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .initials {
+        font-size: 4rem;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        opacity: 0.8;
+    }
+
+    .values-section {
+        padding: 6rem 0;
+        background-color: var(--white);
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .value-item {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 10px;
+        background: var(--background-light);
+        transition: var(--transition);
+    }
+
+    .value-item:hover {
+        background: var(--primary-color);
+        color: var(--white);
+    }
+
+    .value-item:hover i,
+    .value-item:hover h3,
+    .value-item:hover p {
+        color: var(--white);
+    }
+
+    .value-item i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        transition: var(--transition);
+    }
+
+    .value-item h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+        transition: var(--transition);
+    }
+
+    .value-item p {
+        color: var(--text-light);
+        transition: var(--transition);
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: var(--white);
+        padding: 5rem 0;
+        text-align: center;
+        border-radius: 20px;
+        margin: 4rem auto;
+        max-width: 1200px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .cta-section h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background-color: var(--white);
+        color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--background-light);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        color: var(--white);
+        border: 2px solid var(--white);
+    }
+
+    .btn-outline:hover {
+        background-color: var(--white);
+        color: var(--primary-color);
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+        }
+        
+        .mission-card {
+            padding: 2rem;
+        }
+        
+        .team-grid {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .member-img {
+            height: 250px;
+        }
+        
+        .member-info {
+            padding: 1.5rem;
+        }
+        
+        .overlay-content p {
+            font-size: 0.8rem;
+        }
+        
+        .cta-section {
+            margin: 2rem;
+            padding: 3rem 1rem;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn {
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .values-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .mission-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section fade-in-up">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Pioneering Innovation Since 2010</h1>
+            <p>We are a team of passionate innovators, designers, and strategists dedicated to transforming businesses through cutting-edge technology solutions and forward-thinking strategies.</p>
+            <a href="#story" class="btn btn-outline">Discover Our Story</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item fade-in-up" style="animation-delay: 0.1s;">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat-item fade-in-up" style="animation-delay: 0.2s;">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="stat-item fade-in-up" style="animation-delay: 0.3s;">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Industry Awards</span>
+            </div>
+            <div class="stat-item fade-in-up" style="animation-delay: 0.4s;">
+                <span class="stat-number">12+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission-vision" id="story">
+    <div class="container">
+        <div class="section-title fade-in-up">
+            <h2>Our Mission & Vision</h2>
+            <p>Driven by purpose, guided by vision, and powered by innovation</p>
+        </div>
+        
+        <div class="mission-grid">
+            <div class="mission-card fade-in-up" style="animation-delay: 0.2s;">
+                <i class="fas fa-bullseye"></i>
+                <h3>Our Mission</h3>
+                <p>To empower businesses with transformative technology solutions that drive growth, enhance efficiency, and create sustainable competitive advantages in the digital age.</p>
+            </div>
+            
+            <div class="mission-card fade-in-up" style="animation-delay: 0.4s;">
+                <i class="fas fa-eye"></i>
+                <h3>Our Vision</h3>
+                <p>To be the world's most trusted partner for digital transformation, recognized for our innovation, excellence, and commitment to client success.</p>
+            </div>
+            
+            <div class="mission-card fade-in-up" style="animation-delay: 0.6s;">
+                <i class="fas fa-handshake"></i>
+                <h3>Our Promise</h3>
+                <p>We deliver exceptional value through collaborative partnerships, transparent communication, and solutions that exceed expectations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="values-section">
+    <div class="container">
+        <div class="section-title fade-in-up">
+            <h2>Our Core Values</h2>
+            <p>The principles that guide everything we do</p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-item fade-in-up" style="animation-delay: 0.1s;">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Innovation</h3>
+                <p>Constantly pushing boundaries to create breakthrough solutions.</p>
+            </div>
+            
+            <div class="value-item fade-in-up" style="animation-delay: 0.2s;">
+                <i class="fas fa-users"></i>
+                <h3>Collaboration</h3>
+                <p>Working together with clients and teams to achieve shared success.</p>
+            </div>
+            
+            <div class="value-item fade-in-up" style="animation-delay: 0.3s;">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Integrity</h3>
+                <p>Building trust through transparency, honesty, and ethical practices.</p>
+            </div>
+            
+            <div class="value-item fade-in-up" style="animation-delay: 0.4s;">
+                <i class="fas fa-trophy"></i>
+                <h3>Excellence</h3>
+                <p>Committed to delivering exceptional quality in every project.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+    <div class="container">
+        <div class="section-title fade-in-up">
+            <h2>Meet Our Leadership</h2>
+            <p>The brilliant minds driving our success</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-member fade-in-up" style="animation-delay: 0.1s;">
+                <div class="member-img">
+                    <!-- Placeholder image - replace with actual team member photo -->
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="Sarah Johnson - CEO & Founder" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"Innovation is seeing what everyone has seen and thinking what nobody has thought."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>Sarah Johnson</h4>
+                    <p class="position">CEO & Founder</p>
+                    <p class="expertise">15+ years in tech innovation</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with Sarah on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow Sarah on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:sarah@innovatesolutions.com" aria-label="Email Sarah"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in-up" style="animation-delay: 0.2s;">
+                <div class="member-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="Michael Chen - CTO" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"Technology is best when it brings people together and solves real-world problems."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>Michael Chen</h4>
+                    <p class="position">Chief Technology Officer</p>
+                    <p class="expertise">AI & Machine Learning Expert</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with Michael on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow Michael on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:michael@innovatesolutions.com" aria-label="Email Michael"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in-up" style="animation-delay: 0.3s;">
+                <div class="member-img">
+                    <img src="https://th.bing.com/th/id/OIP.tZ98LGTSsnsCvhdGp6Ll3wHaE8?w=244&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1" 
+                         alt="Emma Rodriguez - Head of Design" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"Good design is obvious. Great design is transparent."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>Emma Rodriguez</h4>
+                    <p class="position">Head of Design</p>
+                    <p class="expertise">User Experience Specialist</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with Emma on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow Emma on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:emma@innovatesolutions.com" aria-label="Email Emma"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in-up" style="animation-delay: 0.4s;">
+                <div class="member-img">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="David Kim - Head of Operations" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"Efficiency is doing things right; effectiveness is doing the right things."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>David Kim</h4>
+                    <p class="position">Head of Operations</p>
+                    <p class="expertise">Process Optimization Expert</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with David on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow David on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:david@innovatesolutions.com" aria-label="Email David"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional Team Members (Optional) -->
+        <div class="team-grid" style="margin-top: 3rem;">
+            <div class="team-member fade-in-up" style="animation-delay: 0.5s;">
+                <div class="member-img">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="Priya Sharma - Head of Marketing" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"Marketing is no longer about the stuff you make, but the stories you tell."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>Priya Sharma</h4>
+                    <p class="position">Head of Marketing</p>
+                    <p class="expertise">Digital Strategy & Brand Development</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with Priya on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow Priya on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:priya@innovatesolutions.com" aria-label="Email Priya"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in-up" style="animation-delay: 0.6s;">
+                <div class="member-img">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="James Wilson - Lead Developer" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"First, solve the problem. Then, write the code."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>James Wilson</h4>
+                    <p class="position">Lead Developer</p>
+                    <p class="expertise">Full-Stack Development & Architecture</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with James on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow James on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:james@innovatesolutions.com" aria-label="Email James"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in-up" style="animation-delay: 0.7s;">
+                <div class="member-img">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="Lisa Anderson - Product Manager" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"The most successful products solve real problems for real people."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>Lisa Anderson</h4>
+                    <p class="position">Product Manager</p>
+                    <p class="expertise">Product Strategy & Roadmapping</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with Lisa on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow Lisa on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:lisa@innovatesolutions.com" aria-label="Email Lisa"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in-up" style="animation-delay: 0.8s;">
+                <div class="member-img">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="Robert Brown - Business Development" 
+                         loading="lazy">
+                    <div class="member-overlay">
+                        <div class="overlay-content">
+                            <p>"Building relationships is the foundation of successful partnerships."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h4>Robert Brown</h4>
+                    <p class="position">Business Development</p>
+                    <p class="expertise">Strategic Partnerships & Growth</p>
+                    <div class="member-social">
+                        <a href="#" aria-label="Connect with Robert on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Follow Robert on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:robert@innovatesolutions.com" aria-label="Email Robert"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container">
+    <div class="cta-section fade-in-up">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Join hundreds of successful companies who have accelerated their growth with our innovative solutions.</p>
+            <div class="cta-buttons">
+                <a href="/contact" class="btn btn-primary">Start Your Project</a>
+                <a href="/portfolio" class="btn btn-outline">View Our Work</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

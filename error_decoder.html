@@ -1,0 +1,850 @@
+{% extends "base.html" %}
+
+{% block title %}Error Decoder{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Error Decoder Page Specific Styles */
+    .decoder-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: white;
+        padding: 5rem 0 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .decoder-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+    }
+
+    .decoder-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .decoder-hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(120deg, #60a5fa, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .decoder-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .hero-badges {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+    }
+
+    .hero-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Decoder Section */
+    .decoder-section {
+        padding: 4rem 0;
+        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+
+    .decoder-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 0 20px;
+    }
+
+    /* Input Section */
+    .input-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        position: sticky;
+        top: 100px;
+    }
+
+    .input-section h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .error-input {
+        margin-bottom: 2rem;
+    }
+
+    .error-input label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .error-textarea {
+        width: 100%;
+        min-height: 200px;
+        padding: 1.5rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        resize: vertical;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+    }
+
+    .error-textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        background: white;
+    }
+
+    .error-textarea::placeholder {
+        color: #94a3b8;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, var(--primary-color), #764ba2);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-submit:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* Output Section */
+    .output-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+    }
+
+    .output-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    .output-header h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.8rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .output-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .action-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: white;
+        color: var(--text-light);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .action-btn:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        background: #f8fafc;
+    }
+
+    .result-container {
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .no-result {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-light);
+    }
+
+    .no-result i {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        color: #e2e8f0;
+    }
+
+    .no-result h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+    }
+
+    /* Result Cards */
+    .result-card {
+        background: #f8fafc;
+        border-radius: 15px;
+        padding: 2rem;
+        border-left: 4px solid var(--primary-color);
+        transition: all 0.3s ease;
+    }
+
+    .result-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-color), #764ba2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .card-title h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.3rem;
+        margin-bottom: 0.25rem;
+        color: var(--text-dark);
+    }
+
+    .card-title .language-tag {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: #e0f2fe;
+        color: var(--primary-color);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .result-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .result-item {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        border: 1px solid #f1f5f9;
+    }
+
+    .result-item h4 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .result-item h4 i {
+        color: var(--primary-color);
+    }
+
+    .result-item p {
+        color: var(--text-light);
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .result-item.code-solution {
+        background: #0f172a;
+        border-color: #1e293b;
+    }
+
+    .result-item.code-solution h4 {
+        color: #e2e8f0;
+    }
+
+    .result-item.code-solution pre {
+        color: #94a3b8;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        margin: 0;
+    }
+
+    /* Recent Errors */
+    .recent-section {
+        padding: 4rem 0;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+    }
+
+    .section-title p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .recent-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .recent-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f5f9;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .recent-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.1);
+    }
+
+    .recent-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .recent-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .python-bg { background: linear-gradient(135deg, #3776AB, #306998); }
+    .js-bg { background: linear-gradient(135deg, #F7DF1E, #D4B830); }
+    .java-bg { background: linear-gradient(135deg, #007396, #ED8B00); }
+    .ruby-bg { background: linear-gradient(135deg, #CC342D, #A91F18); }
+
+    .recent-header h4 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1rem;
+        color: var(--text-dark);
+    }
+
+    .recent-error {
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        line-height: 1.4;
+    }
+
+    .recent-solution {
+        font-size: 0.9rem;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+    }
+
+    /* Loading Animation */
+    .loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem;
+        text-align: center;
+    }
+
+    .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid #e2e8f0;
+        border-top-color: var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1.5rem;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.2rem;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .loading-subtext {
+        color: var(--text-light);
+        font-size: 0.9rem;
+    }
+
+    /* Language Selector */
+    .language-selector {
+        margin-bottom: 1.5rem;
+    }
+
+    .language-selector label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .language-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        background: white;
+        font-size: 1rem;
+        color: var(--text-dark);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .language-select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .decoder-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .input-section {
+            position: static;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .decoder-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .decoder-hero p {
+            font-size: 1.1rem;
+        }
+        
+        .input-section,
+        .output-section {
+            padding: 2rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .decoder-hero {
+            padding: 4rem 0 3rem;
+        }
+        
+        .decoder-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .hero-badges {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .recent-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Animations */
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .slide-in-up {
+        animation: slideInUp 0.5s ease-out;
+    }
+    
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="decoder-hero">
+    <div class="decoder-hero-content">
+        <h1>AI-Powered Error Decoder</h1>
+        <p>Paste any programming error and get instant explanations, fixes, and best practices. Powered by advanced AI to understand context and provide accurate solutions.</p>
+        <div class="hero-badges">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                <span>Instant Analysis</span>
+            </div>
+            <div class="hero-badge">
+                <i class="fas fa-language"></i>
+                <span>15+ Languages</span>
+            </div>
+            <div class="hero-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure & Private</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Decoder Section -->
+<section class="decoder-section">
+    <div class="decoder-container">
+        <!-- Input Form -->
+        <div class="input-section">
+            <h2><i class="fas fa-code"></i> Paste Your Error</h2>
+            <form id="errorForm">
+                <div class="language-selector">
+                    <label for="language">Programming Language</label>
+                    <select name="language" id="language" class="language-select">
+                        <option value="auto">Auto-detect</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="csharp">C#</option>
+                        <option value="php">PHP</option>
+                        <option value="ruby">Ruby</option>
+                        <option value="go">Go</option>
+                        <option value="rust">Rust</option>
+                        <option value="swift">Swift</option>
+                        <option value="kotlin">Kotlin</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="html">HTML/CSS</option>
+                        <option value="sql">SQL</option>
+                        <option value="bash">Bash/Shell</option>
+                    </select>
+                </div>
+                
+                <div class="error-input">
+                    <label for="error_message">Error Message</label>
+                    <textarea id="error_message" 
+                              name="error_message" 
+                              class="error-textarea" 
+                              placeholder="Paste your error message here... Example: TypeError: Cannot read properties of undefined (reading 'length')"
+                              rows="10" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="fas fa-magic"></i>
+                    <span>Decode Error</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Output Results -->
+        <div class="output-section">
+            <div class="output-header">
+                <h2><i class="fas fa-lightbulb"></i> Decoded Results</h2>
+                <div class="output-actions">
+                    <button class="action-btn" id="copyBtn" title="Copy results">
+                        <i class="far fa-copy"></i>
+                        <span>Copy</span>
+                    </button>
+                    <button class="action-btn" id="clearBtn" title="Clear results">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="result-container" id="resultContainer">
+                <!-- Empty State -->
+                <div class="no-result">
+                    <i class="fas fa-search"></i>
+                    <h3>No Error Decoded Yet</h3>
+                    <p>Paste an error message in the input section to get instant explanations and solutions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Errors Section -->
+<section class="recent-section">
+    <div class="section-title">
+        <h2>Commonly Decoded Errors</h2>
+        <p>See how ErrorDecoder helps developers solve real-world problems</p>
+    </div>
+    
+    <div class="recent-grid">
+        <div class="recent-card" onclick="setExample('python')">
+            <div class="recent-header">
+                <div class="recent-icon python-bg">
+                    <i class="fab fa-python"></i>
+                </div>
+                <h4>Python - TypeError</h4>
+            </div>
+            <div class="recent-error">
+                TypeError: unsupported operand type(s) for +: 'int' and 'str'
+            </div>
+            <div class="recent-solution">
+                <i class="fas fa-arrow-right"></i>
+                <span>Type conversion needed</span>
+            </div>
+        </div>
+        
+        <div class="recent-card" onclick="setExample('javascript')">
+            <div class="recent-header">
+                <div class="recent-icon js-bg">
+                    <i class="fab fa-js"></i>
+                </div>
+                <h4>JavaScript - ReferenceError</h4>
+            </div>
+            <div class="recent-error">
+                ReferenceError: document is not defined
+            </div>
+            <div class="recent-solution">
+                <i class="fas fa-arrow-right"></i>
+                <span>Running in Node.js environment</span>
+            </div>
+        </div>
+        
+        <div class="recent-card" onclick="setExample('java')">
+            <div class="recent-header">
+                <div class="recent-icon java-bg">
+                    <i class="fab fa-java"></i>
+                </div>
+                <h4>Java - NullPointerException</h4>
+            </div>
+            <div class="recent-error">
+                Exception in thread "main" java.lang.NullPointerException
+            </div>
+            <div class="recent-solution">
+                <i class="fas fa-arrow-right"></i>
+                <span>Null check required</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById('errorForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('submitBtn');
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Analyzing...</span>';
+    submitBtn.disabled = true;
+
+    const errorText = document.getElementById('error_message').value;
+    const language = document.getElementById('language').value;
+    const container = document.getElementById('resultContainer');
+
+    // Show loading state
+    container.innerHTML = `
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Decoding your error...</div>
+            <div class="loading-subtext">Analyzing with AI (this may take a few seconds)</div>
+        </div>
+    `;
+
+    try {
+        const response = await fetch('/decode_error', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ 
+                error: errorText, 
+                language: language 
+            })
+        });
+
+        const resultText = await response.text();
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        // Display the AI explanation as plain text inside a card
+        container.innerHTML = `
+            <div class="result-card slide-in-up">
+                <div class="result-content">
+                    <pre style="white-space: pre-wrap; font-family: inherit;">${resultText}</pre>
+                </div>
+            </div>
+        `;
+
+    } catch (err) {
+        console.error('Error decoding:', err);
+        container.innerHTML = `
+            <div class="no-result">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Error</h3>
+                <p>${err.message}</p>
+                <p style="font-size: 0.9rem; margin-top: 1rem;">Please check your connection and try again.</p>
+            </div>
+        `;
+    } finally {
+        submitBtn.innerHTML = originalHTML;
+        submitBtn.disabled = false;
+    }
+});
+
+// Copy functionality
+document.getElementById('copyBtn')?.addEventListener('click', async function() {
+    const resultContent = document.querySelector('.result-content');
+    if (!resultContent) {
+        alert('No results to copy!');
+        return;
+    }
+    
+    try {
+        const textToCopy = resultContent.innerText;
+        await navigator.clipboard.writeText(textToCopy);
+        const originalHTML = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+        setTimeout(() => this.innerHTML = originalHTML, 2000);
+    } catch (err) {
+        console.error('Failed to copy:', err);
+        alert('Failed to copy results');
+    }
+});
+
+// Clear functionality
+document.getElementById('clearBtn')?.addEventListener('click', function() {
+    document.getElementById('resultContainer').innerHTML = `
+        <div class="no-result">
+            <i class="fas fa-search"></i>
+            <h3>No Error Decoded Yet</h3>
+            <p>Paste an error message in the input section to get instant explanations and solutions.</p>
+        </div>
+    `;
+});
+</script>
+
+
+{% endblock %}

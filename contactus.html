@@ -1,0 +1,674 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Innovate Solutions{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Contact Page Specific Styles */
+    .contact-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: var(--white);
+        padding: 6rem 0 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://static.vecteezy.com/system/resources/previews/002/669/874/non_2x/dark-blue-background-with-spots-abstract-colorful-disks-on-simple-gradient-background-design-for-posters-banners-vector.jpg');
+        background-size: cover;
+    }
+
+    .contact-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .contact-hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .contact-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        color: rgb(243, 239, 239);
+    }
+
+    .contact-section {
+        padding: 6rem 0;
+        background-color: var(--background-light);
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .contact-info {
+        padding: 4rem;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: var(--white);
+    }
+
+    .contact-info h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-info p {
+        margin-bottom: 3rem;
+        opacity: 0.9;
+        line-height: 1.8;
+    }
+
+    .contact-details {
+        margin-top: 3rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-item i {
+        font-size: 1.5rem;
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.1);
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .contact-item-content h4 {
+        font-family: 'Poppins', sans-serif;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .contact-form {
+        padding: 4rem;
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: 'Inter', sans-serif;
+        transition: var(--transition);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-control.textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: var(--white);
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        width: 100%;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .map-section {
+        padding: 4rem 0;
+        background-color: var(--white);
+    }
+
+    .map-container {
+        height: 400px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .office-locations {
+        padding: 6rem 0;
+        background-color: var(--background-light);
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+    }
+
+    .section-title p {
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .location-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+    }
+
+    .location-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .location-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .location-card h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
+
+    .location-card p {
+        color: var(--text-light);
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+
+    .faq-section {
+        padding: 6rem 0;
+        background-color: var(--white);
+    }
+
+    .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .faq-item {
+        background: var(--background-light);
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+    .faq-question {
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-dark);
+        transition: var(--transition);
+    }
+
+    .faq-question:hover {
+        background: rgba(37, 99, 235, 0.05);
+    }
+
+    .faq-question i {
+        transition: var(--transition);
+    }
+
+    .faq-answer {
+        padding: 0 2rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+        padding: 0 2rem 1.5rem;
+        max-height: 500px;
+    }
+
+    .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+    }
+
+    .contact-cta {
+       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        color: var(--white);
+        padding: 5rem 0;
+        text-align: center;
+        border-radius: 20px;
+        margin: 4rem auto;
+        max-width: 1200px;
+    }
+
+    .contact-cta h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-cta p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    @media (max-width: 992px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .contact-info, .contact-form {
+            padding: 3rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+        }
+        
+        .contact-info h2 {
+            font-size: 2rem;
+        }
+        
+        .location-card {
+            padding: 2rem;
+        }
+        
+        .contact-cta {
+            margin: 2rem;
+            padding: 3rem 1rem;
+        }
+        
+        .contact-cta h2 {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="contact-hero fade-in-up">
+    <div class="container">
+        <div class="contact-hero-content">
+            <h1>Let's Start Something Amazing</h1>
+            <p>Get in touch with our team of experts. We're here to help you transform your ideas into reality.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form & Info -->
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-container fade-in-up">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>We'd love to hear from you. Whether you have a project in mind, need technical consultation, or just want to learn more about our services, our team is ready to assist you.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-item-content">
+                            <h4>Our Headquarters</h4>
+                            <p>123 Innovation Drive<br>Tech City, TC 10001<br>United States</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-item-content">
+                            <h4>Phone Numbers</h4>
+                            <p>Main: +1 (555) 123-4567<br>Support: +1 (555) 987-6543</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-item-content">
+                            <h4>Email Addresses</h4>
+                            <p>General: info@innovatesolutions.com<br>Sales: sales@innovatesolutions.com<br>Support: support@innovatesolutions.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="contact-item-content">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2 style="color: var(--text-dark); margin-bottom: 2rem;">Send Us a Message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" required placeholder="Enter your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" class="form-control" placeholder="Enter your company name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" class="form-control" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="sales">Sales & Partnership</option>
+                            <option value="support">Technical Support</option>
+                            <option value="career">Career Opportunity</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" class="form-control textarea" required placeholder="Tell us about your project or inquiry..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <div class="container">
+        <div class="section-title fade-in-up">
+            <h2>Find Us Here</h2>
+            <p>Visit our headquarters or schedule a virtual meeting</p>
+        </div>
+        
+        <div class="map-container fade-in-up">
+            <iframe 
+                src="https://www.google.com/maps?q=New+Delhi+India&output=embed"
+                width="100%" 
+                height="100%" 
+                style="border:0; border-radius: 12px;"
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+
+<!-- Office Locations -->
+<section class="office-locations">
+    <div class="container">
+        <div class="section-title fade-in-up">
+            <h2>Global Offices</h2>
+            <p>We operate across multiple time zones to serve you better</p>
+        </div>
+        
+        <div class="locations-grid">
+            <div class="location-card fade-in-up" style="animation-delay: 0.1s;">
+                <div class="location-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>New Delhi</h3>
+                <p>123 Innovation Drive<br>Tech City, TC 10001<br>Netaji Nagar</p>
+                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                <p><strong>Email:</strong> ny@innovatesolutions.com</p>
+            </div>
+            
+            <div class="location-card fade-in-up" style="animation-delay: 0.2s;">
+                <div class="location-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Kolkata</h3>
+                <p>45 Innovation Square<br>Kolkata, EC1A 1BB<br>Ballygunge</p>
+                <p><strong>Phone:</strong> +44 20 7123 4567</p>
+                <p><strong>Email:</strong> london@innovatesolutions.com</p>
+            </div>
+            
+            <div class="location-card fade-in-up" style="animation-delay: 0.3s;">
+                <div class="location-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Mumbai</h3>
+                <p>10 Marina Boulevard<br>Marina Bay Financial Centre<br>mumbai 018983</p>
+                <p><strong>Phone:</strong> +65 6123 4567</p>
+                <p><strong>Email:</strong> sg@innovatesolutions.com</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-title fade-in-up">
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers to common questions</p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item fade-in-up" style="animation-delay: 0.1s;">
+                <div class="faq-question">
+                    <span>What services do you offer?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a comprehensive range of services including custom software development, digital transformation consulting, AI & machine learning solutions, cloud migration, cybersecurity, and ongoing technical support and maintenance.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item fade-in-up" style="animation-delay: 0.2s;">
+                <div class="faq-question">
+                    <span>How do you approach new projects?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our process begins with a comprehensive discovery phase where we understand your business goals, followed by strategy development, prototyping, agile development with regular check-ins, thorough testing, and seamless deployment with ongoing support.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item fade-in-up" style="animation-delay: 0.3s;">
+                <div class="faq-question">
+                    <span>What is your typical project timeline?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Project timelines vary based on complexity and scope. Simple projects may take 4-8 weeks, while enterprise solutions typically range from 3-9 months. We provide detailed timelines during the proposal phase after understanding your requirements.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item fade-in-up" style="animation-delay: 0.4s;">
+                <div class="faq-question">
+                    <span>Do you offer ongoing support?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we offer comprehensive support packages including 24/7 monitoring, regular maintenance, security updates, performance optimization, and technical assistance. Our support plans are customizable to your specific needs.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item fade-in-up" style="animation-delay: 0.5s;">
+                <div class="faq-question">
+                    <span>How do you ensure data security?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We implement industry-leading security measures including end-to-end encryption, regular security audits, compliance with GDPR and other regulations, secure coding practices, and continuous vulnerability assessments to protect your data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container">
+    <div class="contact-cta fade-in-up">
+        <h2>Still Have Questions?</h2>
+        <p>Our team is available 24/7 to answer your questions and discuss how we can help your business succeed.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+            <a href="tel:+15551234567" class="btn btn-primary">
+                <i class="fas fa-phone" style="margin-right: 8px;"></i>
+                Call Us Now
+            </a>
+            <a href="mailto:info@innovatesolutions.com" class="btn btn-outline">
+                <i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                Email Us
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Form submission handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            company: document.getElementById('company').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value
+        };
+        
+        // In a real implementation, you would send this data to your server
+        console.log('Form submitted:', formData);
+        
+        // Show success message
+        alert('Thank you for your message! We will get back to you within 24 hours.');
+        
+        // Reset form
+        this.reset();
+    });
+
+    // FAQ accordion functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            faqItem.classList.toggle('active');
+        });
+    });
+
+    // Form validation
+    const form = document.getElementById('contactForm');
+    const inputs = form.querySelectorAll('input, textarea, select');
+    
+    inputs.forEach(input => {
+        input.addEventListener('blur', () => {
+            if (input.hasAttribute('required') && !input.value.trim()) {
+                input.style.borderColor = '#ef4444';
+            } else {
+                input.style.borderColor = '#e5e7eb';
+            }
+        });
+        
+        input.addEventListener('input', () => {
+            input.style.borderColor = '#e5e7eb';
+        });
+    });
+
+    // Phone number formatting
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 3 && value.length <= 6) {
+            value = value.replace(/(\d{3})(\d+)/, '$1-$2');
+        } else if (value.length > 6) {
+            value = value.replace(/(\d{3})(\d{3})(\d+)/, '$1-$2-$3');
+        }
+        e.target.value = value.substring(0, 12);
+    });
+</script>
+{% endblock %}
